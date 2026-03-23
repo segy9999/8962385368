@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: esimflag-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: BEARER_TOKEN
+        sync: false
+      - key: GMAIL_BASE
+        sync: false
+      - key: IMAP_EMAIL
+        sync: false
+      - key: IMAP_PASSWORD
+        sync: false
