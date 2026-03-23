@@ -7,8 +7,6 @@ services:
     envVars:
       - key: BOT_TOKEN
         sync: false
-      - key: BEARER_TOKEN
-        sync: false
       - key: GMAIL_BASE
         sync: false
       - key: IMAP_EMAIL

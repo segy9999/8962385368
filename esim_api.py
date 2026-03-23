@@ -16,7 +16,8 @@ import string
 
 BASE_URL = "https://api.esimflag.com"
 WEB_URL = "https://www.esimflag.com"
-BEARER_TOKEN = os.environ.get("BEARER_TOKEN", "LeOfCWtYNLJG4x3I9WtokbXMbsg")
+# من متغير البيئة أو يُجلب تلقائياً من eSimFLAG
+BEARER_TOKEN = os.environ.get("BEARER_TOKEN", "")
 
 # Gmail: من متغيرات البيئة أو القيم الافتراضية
 GMAIL_BASE = os.environ.get("GMAIL_BASE", "knowroaming363")
@@ -35,10 +36,42 @@ COUNTRIES = {
 }
 
 # Common headers for API requests
+_cached_token = None
+
+def _get_bearer_token():
+    """استخدام التوكن من البيئة أو جلبه تلقائياً من eSimFLAG"""
+    global _cached_token
+    if BEARER_TOKEN:
+        return BEARER_TOKEN
+    if _cached_token:
+        return _cached_token
+    try:
+        r = requests.get(
+            f"{WEB_URL}/authorizationserver/oauth/token",
+            headers={
+                "Host": "www.esimflag.com",
+                "Accept": "application/json, text/plain, */*",
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/145.0.0.0",
+                "Referer": "https://www.esimflag.com/en/",
+            },
+            cookies={"language": "en", "currency": "USD"},
+            verify=False,
+            timeout=15,
+        )
+        data = r.json() if r.ok else {}
+        tok = data.get("access_token")
+        if tok:
+            _cached_token = tok
+            return tok
+    except Exception:
+        pass
+    return ""
+
 def get_headers():
+    token = _get_bearer_token()
     return {
         "Host": "api.esimflag.com",
-        "Authorization": f"Bearer {BEARER_TOKEN}",
+        "Authorization": f"Bearer {token}",
         "Accept-Language": "en-US,en;q=0.9",
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
         "Accept": "application/json, text/plain, */*",

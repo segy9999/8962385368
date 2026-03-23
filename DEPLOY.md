@@ -55,10 +55,11 @@ git push -u origin main
 | المفتاح | القيمة |
 |---------|--------|
 | `BOT_TOKEN` | توكن البوت من @BotFather |
-| `BEARER_TOKEN` | LeOfCWtYNLJG4x3I9WtokbXMbsg (قد تحتاج تحديثه) |
 | `GMAIL_BASE` | knowroaming363 |
 | `IMAP_EMAIL` | knowroaming363@gmail.com |
 | `IMAP_PASSWORD` | كود الـ App Password (16 حرف بدون مسافات) |
+
+**ملاحظة:** `BEARER_TOKEN` يُجلب تلقائياً من eSimFLAG — لا تحتاج إضافته.
 
 ---
 
